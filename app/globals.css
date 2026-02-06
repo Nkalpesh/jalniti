@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-gradient-to-b from-navy-darker via-navy-dark to-navy-darker text-white antialiased;
+    font-family: system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Card component base */
+  .card {
+    @apply bg-navy rounded-2xl p-6 shadow-lg border border-navy-dark;
+  }
+  
+  /* Button base */
+  .btn-primary {
+    @apply bg-water-blue hover:bg-water-blue/90 text-white font-semibold py-4 px-8 rounded-xl 
+           transition-all duration-200 shadow-lg hover:shadow-xl active:scale-95
+           text-lg min-h-[56px] flex items-center justify-center;
+  }
+  
+  .btn-secondary {
+    @apply bg-navy-dark hover:bg-navy-dark/80 text-white font-semibold py-3 px-6 rounded-xl 
+           transition-all duration-200 border border-navy-dark;
+  }
+  
+  /* Input base */
+  .input-field {
+    @apply w-full bg-navy-dark border border-navy-dark rounded-xl px-4 py-4 
+           text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 
+           focus:ring-water-blue focus:border-transparent text-base;
+  }
+  
+  /* Status badges */
+  .status-safe {
+    @apply bg-agri-green/20 text-agri-green border border-agri-green/30 px-4 py-2 rounded-lg;
+  }
+  
+  .status-warning {
+    @apply bg-warning-yellow/20 text-warning-yellow border border-warning-yellow/30 px-4 py-2 rounded-lg;
+  }
+  
+  .status-danger {
+    @apply bg-warning-red/20 text-warning-red border border-warning-red/30 px-4 py-2 rounded-lg;
+  }
+}
