@@ -4,11 +4,12 @@ import { Droplets, TrendingDown, AlertTriangle, CheckCircle } from 'lucide-react
 import Card from '@/components/ui/Card'
 import StatusBadge from '@/components/ui/StatusBadge'
 
+type RiskLevel = 'safe' | 'warning' | 'danger'
+
 interface WaterFindingsData {
   aquiferType: string
-  groundwaterDepth: string
-  rechargeStatus: 'normal' | 'below-normal'
-  riskLevel: 'safe' | 'warning' | 'danger'
+  totalGroundwaterLitres: number
+  riskLevel: RiskLevel
 }
 
 interface WaterFindingsProps {
@@ -16,11 +17,13 @@ interface WaterFindingsProps {
 }
 
 export default function WaterFindings({ data }: WaterFindingsProps) {
-  const riskConfig = {
+  const riskConfig: Record<RiskLevel, { icon: JSX.Element; label: string }> = {
     safe: { icon: <CheckCircle className="w-5 h-5" />, label: 'Safe' },
     warning: { icon: <AlertTriangle className="w-5 h-5" />, label: 'Caution' },
     danger: { icon: <AlertTriangle className="w-5 h-5" />, label: 'Risk' },
   }
+
+  const totalMl = data.totalGroundwaterLitres / 1_000_000
 
   return (
     <section className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
@@ -43,28 +46,15 @@ export default function WaterFindings({ data }: WaterFindingsProps) {
               <p className="text-gray-300 ml-8">{data.aquiferType}</p>
             </div>
 
-            {/* Groundwater Depth */}
+            {/* Total Groundwater */}
             <div className="p-4 rounded-xl bg-navy-dark border border-navy-dark">
               <div className="flex items-center gap-3 mb-2">
                 <TrendingDown className="w-5 h-5 text-water-blue" />
-                <span className="font-semibold">Groundwater Depth</span>
+                <span className="font-semibold">Total Groundwater Available</span>
               </div>
-              <p className="text-gray-300 ml-8">{data.groundwaterDepth}</p>
-            </div>
-
-            {/* Recharge Status */}
-            <div className="p-4 rounded-xl bg-navy-dark border border-navy-dark">
-              <div className="flex items-center gap-3 mb-2">
-                <span className="font-semibold">Recharge Status</span>
-              </div>
-              <div className="ml-8">
-                <StatusBadge
-                  status={data.rechargeStatus === 'normal' ? 'safe' : 'warning'}
-                  icon={data.rechargeStatus === 'normal' ? <CheckCircle className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
-                >
-                  {data.rechargeStatus === 'normal' ? 'Normal' : 'Below Normal'}
-                </StatusBadge>
-              </div>
+              <p className="text-gray-300 ml-8">
+                {totalMl.toFixed(2)} million litres ({data.totalGroundwaterLitres.toLocaleString()} L)
+              </p>
             </div>
 
             {/* Risk Level */}

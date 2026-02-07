@@ -5,8 +5,9 @@ import Card from '@/components/ui/Card'
 import StatusBadge from '@/components/ui/StatusBadge'
 
 interface WaterWalletData {
-  availableWater: number // in mm
-  cropWaterRequirement: number // in mm
+  // All water values are total litres for this farm
+  availableWater: number // litres
+  cropWaterRequirement: number // litres
   cropName: string
   status: 'safe' | 'insolvent'
 }
@@ -16,12 +17,10 @@ interface WaterWalletProps {
 }
 
 export default function WaterWallet({ data }: WaterWalletProps) {
-  const percentage = Math.min((data.availableWater / data.cropWaterRequirement) * 100, 100)
+  const percentage = data.cropWaterRequirement > 0
+    ? Math.min((data.availableWater / data.cropWaterRequirement) * 100, 100)
+    : 0
   const deficit = Math.max(data.cropWaterRequirement - data.availableWater, 0)
-  
-  // Convert mm to liters per acre (approximate: 1 mm = 10,000 liters per hectare, 1 acre ≈ 0.4 hectare)
-  // Formula: 1 mm rainfall = 10,000 L/ha = 4,000 L/acre
-  const litersPerAcre = Math.round(data.availableWater * 4000)
 
   const statusConfig = {
     safe: {
@@ -64,7 +63,7 @@ export default function WaterWallet({ data }: WaterWalletProps) {
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
                     <div className="text-4xl font-bold">{data.availableWater.toFixed(0)}</div>
-                    <div className="text-sm opacity-80">mm</div>
+                    <div className="text-sm opacity-80">L</div>
                   </div>
                 </div>
               </div>
@@ -73,9 +72,9 @@ export default function WaterWallet({ data }: WaterWalletProps) {
               <div className="absolute top-0 left-0 right-0 h-2 bg-white/20 animate-pulse" />
             </div>
             
-            {/* Conversion */}
+            {/* Unit hint */}
             <p className="text-center text-gray-400 text-sm mt-2">
-              ≈ {litersPerAcre.toLocaleString()} liters per acre
+              Values shown as total litres for this farm
             </p>
           </div>
 
@@ -87,7 +86,7 @@ export default function WaterWallet({ data }: WaterWalletProps) {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-gray-300">Water Required:</span>
-              <span className="font-semibold">{data.cropWaterRequirement.toFixed(0)} mm</span>
+              <span className="font-semibold">{data.cropWaterRequirement.toFixed(0)} L</span>
             </div>
           </div>
 
